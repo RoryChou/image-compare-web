@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>双图实时对比</title>
+    <meta
+      name="description"
+      content="支持两张图片自定义上传、同步缩放、联动拖拽的在线实时对比工具。"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Image Compare Lab</p>
+          <h1>双图实时对比</h1>
+          <p class="hero-copy">
+            上传两张图后，可在任一画布里滚轮缩放、拖拽平移，左右视图会保持联动，方便细节逐像素对照。
+          </p>
+        </div>
+        <div class="hero-card">
+          <span class="hero-pill">免费静态站点</span>
+          <span class="hero-pill">适合 Vercel 部署</span>
+          <span class="hero-pill">公网可访问</span>
+        </div>
+      </header>
+
+      <section class="toolbar" aria-label="图片对比控制栏">
+        <div class="toolbar-group upload-group">
+          <label class="file-chip" for="left-upload">
+            <span>上传左图</span>
+            <input id="left-upload" type="file" accept="image/*" hidden />
+          </label>
+          <label class="file-chip" for="right-upload">
+            <span>上传右图</span>
+            <input id="right-upload" type="file" accept="image/*" hidden />
+          </label>
+          <button id="swap-button" class="ghost-button" type="button">交换左右图</button>
+        </div>
+
+        <div class="toolbar-group zoom-group">
+          <button id="zoom-out" class="icon-button" type="button" aria-label="缩小">-</button>
+          <label class="zoom-slider" for="zoom-range">
+            <span id="zoom-value">100%</span>
+            <input
+              id="zoom-range"
+              type="range"
+              min="1"
+              max="8"
+              step="0.01"
+              value="1"
+              aria-label="缩放倍率"
+            />
+          </label>
+          <button id="zoom-in" class="icon-button" type="button" aria-label="放大">+</button>
+          <button id="reset-button" class="ghost-button" type="button">适配窗口</button>
+        </div>
+      </section>
+
+      <main class="compare-grid">
+        <section class="compare-panel" data-pane="left">
+          <div class="panel-header">
+            <div>
+              <p class="panel-label">左图</p>
+              <p class="panel-meta" id="left-meta">尚未上传图片</p>
+            </div>
+            <label class="mini-upload" for="left-upload">替换</label>
+          </div>
+          <div class="compare-stage" data-stage="left">
+            <div class="grid-backdrop"></div>
+            <img class="compare-image" data-image="left" alt="左侧对比图" draggable="false" />
+            <div class="empty-state" data-empty="left">
+              <strong>拖入左图</strong>
+              <span>支持 PNG / JPG / WebP 等常见格式</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="compare-panel" data-pane="right">
+          <div class="panel-header">
+            <div>
+              <p class="panel-label">右图</p>
+              <p class="panel-meta" id="right-meta">尚未上传图片</p>
+            </div>
+            <label class="mini-upload" for="right-upload">替换</label>
+          </div>
+          <div class="compare-stage" data-stage="right">
+            <div class="grid-backdrop"></div>
+            <img class="compare-image" data-image="right" alt="右侧对比图" draggable="false" />
+            <div class="empty-state" data-empty="right">
+              <strong>拖入右图</strong>
+              <span>缩放与拖拽会和左图同步</span>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <section class="tips-card" aria-label="使用说明">
+        <div>
+          <h2>操作方式</h2>
+          <p>桌面端可滚轮缩放、按住鼠标拖动；移动端支持单指拖动、双指缩放。</p>
+        </div>
+        <div>
+          <h2>适用场景</h2>
+          <p>质感优化、压缩前后对比、滤镜调试、画质验收、纹理差异检查。</p>
+        </div>
+      </section>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
